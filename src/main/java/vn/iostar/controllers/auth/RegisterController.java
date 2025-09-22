@@ -1,4 +1,5 @@
-package vn.iostar.controllers;
+package vn.iostar.controllers.auth;
+
 
 import java.io.IOException;
 
@@ -8,13 +9,14 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import vn.iostar.commons.Constant;
 import vn.iostar.services.UserService;
 import vn.iostar.services.impl.UserServiceImpl;
 
 @SuppressWarnings("serial")
 @WebServlet(urlPatterns = "/register")
 public class RegisterController extends HttpServlet {
-	public static final String REGISTER = "/views/register.jsp";
+	
 	@Override
 	protected void doGet(HttpServletRequest req,HttpServletResponse resp) throws ServletException,IOException {
 		HttpSession session = req.getSession(false);
@@ -23,10 +25,9 @@ public class RegisterController extends HttpServlet {
 		resp.sendRedirect(req.getContextPath() + "/admin");
 		return;
 		}
-		req.getRequestDispatcher(REGISTER).forward(req,resp);
+		req.getRequestDispatcher(Constant.REGISTER_PAGE).forward(req,resp);
 		
 	}
-	@SuppressWarnings("static-access")
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		resp.setCharacterEncoding("UTF-8");
@@ -41,14 +42,14 @@ public class RegisterController extends HttpServlet {
 		if (service.checkExistEmail(email)) {
 			alertMsg = "Email đã tồn tại!";
 			req.setAttribute("alert", alertMsg);
-			req.getRequestDispatcher(REGISTER).forward(req,
+			req.getRequestDispatcher(Constant.REGISTER_PAGE).forward(req,
 			resp);
 			return;
 			}
 		if (service.checkExistUsername(username)) {
 			alertMsg = "Tài khoản đã tồn tại!";
 			req.setAttribute("alert", alertMsg);
-			req.getRequestDispatcher(REGISTER).forward(req,
+			req.getRequestDispatcher(Constant.REGISTER_PAGE).forward(req,
 			resp);
 			return;
 		}
@@ -57,11 +58,11 @@ public class RegisterController extends HttpServlet {
 				//SendMail sm = new SendMail();
 				//sm.sendMail(email, "Shopping.iotstar.vn", "Welcome to Shopping.Please Login to use service. Thanks !");
 				req.setAttribute("alert", alertMsg);
-				resp.sendRedirect(req.getContextPath() + "/login");
+				resp.sendRedirect(req.getContextPath() + "/auth/login");
 			} else {
 				alertMsg = "System error!";
 				req.setAttribute("alert", alertMsg);
-				req.getRequestDispatcher(REGISTER).forward(req, resp);
+				req.getRequestDispatcher(Constant.REGISTER_PAGE).forward(req, resp);
 			}
 				
 

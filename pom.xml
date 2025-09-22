@@ -3,7 +3,7 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>Buoi2</groupId>
-	<artifactId>tao_project</artifactId>
+	<artifactId>iotstar</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
 	<dependencies>
@@ -27,7 +27,7 @@
     <dependency>
         <groupId>jakarta.servlet.jsp.jstl</groupId>
         <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
-        <version>3.0.2</version>
+        <version>3.0.1</version>
     </dependency>
 
     <!-- JSTL implementation -->
@@ -51,6 +51,18 @@
         <artifactId>mssql-jdbc</artifactId>
         <version>12.8.1.jre11</version>
     </dependency>
+    <!-- https://mvnrepository.com/artifact/commons-fileupload/commons-fileupload -->
+	<dependency>
+	    <groupId>commons-fileupload</groupId>
+	    <artifactId>commons-fileupload</artifactId>
+	    <version>1.3.1</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
+	<dependency>
+	    <groupId>mysql</groupId>
+	    <artifactId>mysql-connector-java</artifactId>
+	    <version>8.0.33</version>
+	</dependency>
 </dependencies>
 
 	<build>
@@ -78,6 +90,7 @@
 
 			</plugins>
 		</pluginManagement>
+		  <finalName>iotstar</finalName>
 	</build>
 
 

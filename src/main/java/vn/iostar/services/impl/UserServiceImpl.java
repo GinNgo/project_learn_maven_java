@@ -19,7 +19,6 @@ public class UserServiceImpl  implements UserService{
 	@Override
 	public UserModel login(String username, String password) {
 		UserModel user = this.findByUserName(username);
-		System.out.println(user);
 		if(user !=null && password.equals(user.getPassWord()))
 		{
 			return user;

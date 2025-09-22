@@ -1,4 +1,4 @@
-package vn.iostar.controllers;
+package vn.iostar.controllers.auth;
 
 import java.io.IOException;
 
